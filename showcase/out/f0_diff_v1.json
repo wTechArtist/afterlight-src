@@ -1,0 +1,7 @@
+{
+ "f0": "frames/raw/f_00000.png",
+ "last": "frames/raw/f_02060.png",
+ "meanAbsDiff": 0.0004,
+ "maxAbsDiff": 1,
+ "fractionChannelsOver2": 0
+}

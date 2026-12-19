@@ -1,0 +1,45 @@
+{
+ "samples": 128,
+ "B_torch_time_frozen": [
+  {
+   "mean": 0,
+   "max": 0
+  },
+  {
+   "mean": 0,
+   "max": 0
+  },
+  {
+   "mean": 0,
+   "max": 0
+  }
+ ],
+ "B_torch_time_running": [
+  {
+   "mean": 0.8737,
+   "max": 163
+  },
+  {
+   "mean": 0.6433,
+   "max": 166
+  },
+  {
+   "mean": 0.552,
+   "max": 179
+  }
+ ],
+ "F0_time_frozen": [
+  {
+   "mean": 0,
+   "max": 0
+  },
+  {
+   "mean": 0,
+   "max": 0
+  },
+  {
+   "mean": 0,
+   "max": 0
+  }
+ ]
+}

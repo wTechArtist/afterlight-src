@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#11110f">
+  <title>Afterlight · Piscine des Ormes</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23181512' rx='13'/%3E%3Ccircle cx='32' cy='32' r='19' fill='%23ffcb79'/%3E%3Cpath d='M5 34H58M32 6V58' stroke='%23181512' stroke-width='4'/%3E%3C/svg%3E">
+  <script type="module" src="/src/main.js"></script>
+</head>
+<body>
+  <main id="viewer">
+    <canvas id="world" aria-label="Walk through an abandoned public swimming pool" tabindex="0"></canvas>
+    <canvas id="edr" aria-hidden="true" hidden></canvas>
+    <div id="loader" role="status">
+      <div class="roll"><i></i><span>AFTERLIGHT</span></div>
+      <div class="track"><div id="progress"></div></div>
+      <p class="meta" id="loading">Opening the pool hall</p>
+      <button id="reopen" class="enter" hidden>Reload</button>
+    </div>
+    <div id="intro" hidden>
+      <div class="credit">
+        <h1>Afterlight</h1>
+        <span>Piscine des Ormes</span>
+      </div>
+      <button id="enter" class="enter"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 10h15m-6-6 6 6-6 6"/></svg>Explore</button>
+      <div id="guide"><b>WASD</b> Walk <b>Mouse</b> Look <b>F</b> Flashlight <b>Esc</b> Pause</div>
+      <button id="controls" aria-label="Camera settings" title="Camera settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></svg></button>
+    </div>
+    <button id="pause" aria-label="Pause" hidden><svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><path d="M5 4h3.5v12H5zM12 4h3.5v12H12z"/></svg></button>
+    <button id="torch-toggle" aria-label="Flashlight" aria-pressed="false" hidden>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 6h10v4l-2 2v10H9V12l-2-2zM9 10h6M12 14v2M12 1v2m-5-2 1 2m9-2-1 2"/></svg>
+    </button>
+    <aside id="panel" aria-label="Camera and lighting" hidden>
+      <div class="bar"><span class="meta">AFTERLIGHT</span><button id="close" aria-label="Close settings">×</button></div>
+      <h2>Camera &amp; light</h2>
+      <label>Exposure <output id="stops">0 EV</output><input id="exposure" type="range" min="-2" max="2" step=".1" value="0"></label>
+      <label>Bodycam lens<input id="bodycam" type="range" min="0" max="1" step=".05" value="1"></label>
+      <label>Body movement<input id="motion" type="range" min="0" max="1" step=".05" value="1"></label>
+      <label>Quality<select id="quality"><option value="low">Performance</option><option value="balanced">Balanced</option><option value="high" selected>Native</option><option value="ultra">Ultra</option></select></label>
+      <div class="photo">
+        <button id="still" title="Save a HUD-free JPEG at the current resolution"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/></svg> <span id="shutter">Save still</span></button>
+        <div id="dimensions" class="meta"></div>
+      </div>
+      <label>Sharpness<input id="sharpness" type="range" min="0" max="1.5" step=".05" value=".95"></label>
+      <label>Flashlight<input type="checkbox" id="torch"></label>
+      <label>Bounced light<input type="checkbox" id="gi" checked></label>
+      <label>Light shafts<input type="checkbox" id="air" checked></label>
+      <label>Reflections<input type="checkbox" id="reflections" checked></label>
+      <label>Sound<input type="checkbox" id="sound" checked></label>
+      <label id="hdr-line">HDR output<input type="checkbox" id="hdr" disabled></label>
+      <div id="display" class="meta"></div>
+      <p id="keys">WASD to walk · Mouse or arrows to look<br>Shift to hurry · C to crouch · Esc to pause<br>F for flashlight · G for bounced light<br>Shift + F for full screen</p>
+      <div class="actions"><button id="reset">Start over</button><button class="enter" id="resume">Resume</button></div>
+    </aside>
+    <div id="toast" role="status"></div>
+  </main>
+</body>
+</html>
